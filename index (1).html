@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSC 5330 Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F5; --ink:#162033; --muted:#5A6678; --line:#C9D3DD;
+  --card:#FFFFFF; --accent:#1F5FD6; --accent-ink:#FFFFFF; --grid:#DCE4EB;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1622; --ink:#E6ECF4; --muted:#9AA7B8; --line:#2A3649;
+    --card:#172131; --accent:#6EA2FF; --accent-ink:#0F1622; --grid:#192334;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{
+  margin:0;color:var(--ink);background-color:var(--paper);font:400 1.0625rem/1.6 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:1.5rem;align-items:center;min-height:3.25rem;flex-wrap:wrap}
+nav b{font-family:var(--head);font-weight:800;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+header.hero{padding:4.5rem 0 3rem}
+h1{font:800 clamp(2.6rem,8vw,5.5rem)/0.95 var(--head);letter-spacing:-0.03em;margin:0 0 1rem}
+.hero p{max-width:40rem;font-size:1.2rem;color:var(--muted);margin:0}
+.hero .tally{margin-top:1.5rem;font-weight:600}
+section{padding:2.5rem 0}
+h2{font:800 2rem/1.1 var(--head);letter-spacing:-0.02em;margin:0 0 .4rem}
+.sub{color:var(--muted);margin:0 0 1.5rem;max-width:40rem}
+.list{display:grid;gap:.75rem;padding:0;margin:0;list-style:none}
+.item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:4px;
+  padding:1rem 1.25rem;display:grid;grid-template-columns:8.5rem 1fr auto;gap:.25rem 1.25rem;align-items:center}
+.item .tag{font:800 1.05rem var(--head)}
+.item h3{margin:0;font:600 1.1rem/1.3 var(--body)}
+.item p{margin:.15rem 0 0;color:var(--muted);font-size:.98rem}
+.links{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.35rem .8rem;border-radius:4px;font-weight:600;font-size:.95rem;text-decoration:none;
+  background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.off{background:transparent;color:var(--muted);border:1px dashed var(--line);pointer-events:none}
+.gc .item{border-left-color:var(--ink);padding:1.5rem 1.25rem}
+.gc .item .tag{font-size:1.25rem}
+.reflect{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.reflect article{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1.25rem}
+.reflect h3{font:800 1.2rem var(--head);margin:0 0 .5rem}
+.reflect p{margin:0;max-width:60ch}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:1.5rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media (max-width:42rem){
+  .item{grid-template-columns:1fr}
+  header.hero{padding-top:3rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <b>COSC 5330</b>
+    <a href="#assignments">Assignments</a>
+    <a href="#challenges">Grand Challenges</a>
+    <a href="#reflection">Reflection</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>COSC 5330 Web Portfolio</h1>
+    <!-- EDIT: your name, semester, and a one-line intro -->
+    <p>Your Name, Semester Year. Lab assignments, grand challenges, and what I took away from the class.</p>
+    <p class="tally" id="tally"></p>
+  </header>
+
+  <section id="assignments">
+    <h2>Assignments</h2>
+    <p class="sub">Thirteen lab assignments. Open the live page or read the code.</p>
+    <ol class="list" id="assignment-list"></ol>
+  </section>
+
+  <section id="challenges" class="gc">
+    <h2>Grand Challenges</h2>
+    <p class="sub">Four larger projects that pull the course together.</p>
+    <ol class="list" id="challenge-list"></ol>
+  </section>
+
+  <section id="reflection">
+    <h2>Reflection</h2>
+    <p class="sub">What the class taught me, in my own words.</p>
+    <div class="reflect">
+      <!-- EDIT: replace each paragraph with your own writing -->
+      <article><h3>What I learned</h3><p>Write about the skills and ideas you gained, and which assignment taught you the most.</p></article>
+      <article><h3>What was hard</h3><p>Describe a problem that slowed you down and how you worked through it.</p></article>
+      <article><h3>What I’m proudest of</h3><p>Pick one assignment or grand challenge and explain why it stands out.</p></article>
+      <article><h3>What comes next</h3><p>Say how you plan to use these skills in future classes, projects, or work.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Your Name. Built for COSC 5330.</div>
+</footer>
+
+<script>
+/* EDIT HERE. For each entry set a title, a short description, and links.
+   demo: path to the page inside your repo (e.g. "assignments/a01/index.html") or a full URL.
+   code: link to the folder or repo on GitHub.
+   doc: path to a Word file (e.g. "docs/assignment01.docx").
+   pdf: path to a PDF (e.g. "pdfs/assignment01.pdf").
+   Any field left as "" is hidden, so a PDF-only entry just shows a PDF button. */
+const assignments = Array.from({length:13},(_,i)=>({
+  title:"Add a title for Assignment "+(i+1),
+  desc:"One sentence on what you built.",
+  demo:"", code:"", doc:"", pdf:""
+}));
+const challenges = Array.from({length:4},(_,i)=>({
+  title:"Add a title for Grand Challenge "+(i+1),
+  desc:"One or two sentences on the problem and your approach.",
+  demo:"", code:"", doc:"", pdf:""
+}));
+
+function link(href,label,cls){
+  const a=document.createElement("a");
+  a.className="btn "+cls; a.textContent=label; a.href=href;
+  if(/^https?:/.test(href)){a.target="_blank";a.rel="noopener"}
+  return a;
+}
+function render(listId,data,prefix){
+  const ul=document.getElementById(listId);
+  data.forEach((d,i)=>{
+    const li=document.createElement("li"); li.className="item";
+    const tag=document.createElement("div"); tag.className="tag"; tag.textContent=prefix+" "+(i+1);
+    const mid=document.createElement("div");
+    const h=document.createElement("h3"); h.textContent=d.title;
+    const p=document.createElement("p"); p.textContent=d.desc;
+    mid.append(h,p);
+    const links=document.createElement("div"); links.className="links";
+    const defs=[["pdf","View PDF",""],["demo","View page","ghost"],["code","View code","ghost"],["doc","Word doc","ghost"]];
+    defs.forEach(([k,label,cls])=>{ if(d[k]) links.append(link(d[k],label,cls)); });
+    if(!links.children.length){const n=document.createElement("span");n.className="btn off";n.textContent="Coming soon";links.append(n)}
+    li.append(tag,mid,links); ul.append(li);
+  });
+}
+render("assignment-list",assignments,"Assignment");
+render("challenge-list",challenges,"Challenge");
+const done=[...assignments,...challenges].filter(d=>d.pdf||d.demo||d.code||d.doc).length;
+document.getElementById("tally").textContent=done+" of "+(assignments.length+challenges.length)+" projects posted";
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
